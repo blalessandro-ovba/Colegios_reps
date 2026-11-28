@@ -1,0 +1,104 @@
+/* ==========================================================================
+   css/tokens.css — Variables del Sistema Visual e Identidad Institucional
+   Unidad Educativa Fiscomisional «Bernabé de Larraúl» · Fundada en 1988
+   Red Fe y Alegría Ecuador · 1.º BT en Desarrollo de Software
+   ========================================================================== */
+
+:root {
+  /* Identidad Institucional Oficial */
+  --color-feyalegria: #D5001C;        /* Rojo Corazón oficial Fe y Alegría */
+  --color-feyalegria-dark: #A80016;   /* Rojo profundo para interacciones */
+  --color-feyalegria-light: #FFEBEE;  /* Fondo suave institucional */
+  --color-bernabecinta: #003399;      /* Azul Cinta heráldica U.E.F. «Bernabé de Larraúl» */
+  --color-bernabecinta-dark: #002266; /* Azul nocturno de ingeniería */
+  --color-bernabecinta-light: #E8EEF9;/* Superficie de contraste */
+
+  /* Degradado Identitario del Escudo */
+  --gradiente-institucional: linear-gradient(135deg, #D5001C 0%, #003399 100%);
+  --gradiente-tarjeta-tech: linear-gradient(145deg, #1A2333 0%, #0D131F 100%);
+
+  /* Paleta Técnica de Sistemas Numéricos (Alto contraste) */
+  --base-binario: #00E5FF;         /* Cian neón — bits y pulsos lógicos */
+  --base-binario-bg: rgba(0, 229, 255, 0.12);
+  --base-octal: #00E676;           /* Verde consola — permisos y tríos de bits */
+  --base-octal-bg: rgba(0, 230, 118, 0.12);
+  --base-decimal: #FFB300;         /* Ámbar — sistema de referencia humano */
+  --base-decimal-bg: rgba(255, 179, 0, 0.12);
+  --base-hexadecimal: #D500F9;     /* Púrpura neón — nibbles y direccionamiento */
+  --base-hexadecimal-bg: rgba(213, 0, 249, 0.12);
+
+  /* Retroalimentación Pedagógica Formativa (NO PUNITIVA) */
+  --estado-acierto: #00C853;       /* Verde: acierto y optimización */
+  --estado-acierto-bg: #E8F5E9;
+  --estado-revision: #FF9100;      /* Ocre: revisión y ajuste de procedimiento */
+  --estado-revision-bg: #FFF3E0;
+  --estado-pista: #2979FF;         /* Azul: asistencia conceptual y andamiaje */
+  --estado-pista-bg: #E3F2FD;
+
+  /* Superficies y Neutros — Modo Estándar / Laboratorio Claro */
+  --bg-app: #F4F6F9;
+  --bg-superficie: #FFFFFF;
+  --bg-consola: #0F172A;
+  --borde-suave: #E2E8F0;
+  --borde-tecnico: #CBD5E1;
+  --texto-principal: #0F172A;
+  --texto-secundario: #475569;
+  --texto-muted: #64748B;
+  --texto-blanco: #FFFFFF;
+
+  /* Tipografías */
+  --fuente-titulos: 'Barlow Condensed', -apple-system, sans-serif;
+  --fuente-cuerpo: 'Poppins', -apple-system, sans-serif;
+  --fuente-codigo: 'Consolas', 'Courier New', monospace;
+
+  /* Escala Tipográfica Fluida */
+  --txt-xs: 0.75rem;    /* 12px */
+  --txt-sm: 0.875rem;   /* 14px */
+  --txt-base: 1rem;     /* 16px */
+  --txt-md: 1.125rem;   /* 18px */
+  --txt-lg: 1.25rem;    /* 20px */
+  --txt-xl: 1.5rem;     /* 24px */
+  --txt-2xl: 2rem;      /* 32px */
+  --txt-3xl: 2.5rem;    /* 40px */
+
+  /* Espaciado Modular */
+  --esp-1: 0.25rem;   /* 4px */
+  --esp-2: 0.5rem;    /* 8px */
+  --esp-3: 0.75rem;   /* 12px */
+  --esp-4: 1rem;      /* 16px */
+  --esp-5: 1.25rem;   /* 20px */
+  --esp-6: 1.5rem;    /* 24px */
+  --esp-8: 2rem;      /* 32px */
+  --esp-10: 2.5rem;   /* 40px */
+
+  /* Radios de Curvatura y Sombras */
+  --radio-sm: 6px;
+  --radio-md: 10px;
+  --radio-lg: 16px;
+  --radio-full: 9999px;
+  --sombra-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --sombra-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+  --sombra-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+  --sombra-led-binario: 0 0 12px rgba(0, 229, 255, 0.7);
+  --sombra-led-octal: 0 0 12px rgba(0, 230, 118, 0.7);
+  --sombra-led-hex: 0 0 12px rgba(213, 0, 249, 0.7);
+
+  /* Tiempos de Transición */
+  --trans-rapida: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --trans-media: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Tokens de Modo Laboratorio Oscuro */
+body.modo-laboratorio {
+  --bg-app: #0B0F19;
+  --bg-superficie: #141C2E;
+  --bg-consola: #060911;
+  --borde-suave: #222F46;
+  --borde-tecnico: #334460;
+  --texto-principal: #F8FAFC;
+  --texto-secundario: #94A3B8;
+  --texto-muted: #64748B;
+  --sombra-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --sombra-md: 0 4px 10px rgba(0, 0, 0, 0.5);
+  --sombra-lg: 0 12px 24px rgba(0, 0, 0, 0.6);
+}

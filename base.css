@@ -1,0 +1,126 @@
+/* ==========================================================================
+   css/base.css — Reset Accesible, Layout y Accesibilidad Universal
+   Unidad Educativa Fiscomisional «Bernabé de Larraúl» · Fe y Alegría Ecuador
+   Cumplimiento WCAG 2.1 Nivel AA
+   ========================================================================== */
+
+/* 1. Box-sizing universal y reset accesible */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--txt-base);
+  line-height: 1.6;
+  color: var(--texto-principal);
+  background-color: var(--bg-app);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color var(--trans-media), color var(--trans-media);
+}
+
+/* 2. Accesibilidad de foco visible (indispensable para teclado) */
+:focus-visible {
+  outline: 3px solid var(--color-bernabecinta);
+  outline-offset: 2px;
+  border-radius: var(--radio-sm);
+}
+
+body.modo-laboratorio :focus-visible {
+  outline-color: var(--base-binario);
+}
+
+/* 3. Respeto a usuarios con reducción de movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 4. Elementos tipográficos semánticos */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--fuente-titulos);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  color: var(--texto-principal);
+}
+
+p {
+  margin-bottom: var(--esp-3);
+}
+
+a {
+  color: var(--color-bernabecinta);
+  text-decoration: none;
+  transition: color var(--trans-rapida);
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+body.modo-laboratorio a {
+  color: var(--base-binario);
+}
+
+code, kbd, samp, pre {
+  font-family: var(--fuente-codigo);
+  font-size: 0.9em;
+}
+
+/* 5. Contenedores de diseño fluido y rejillas */
+.contenedor-app {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--esp-4);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* 6. Layout general de la aplicación */
+header.cabecera-institucional {
+  background-color: var(--bg-superficie);
+  border-bottom: 2px solid var(--borde-suave);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--sombra-sm);
+}
+
+main.area-principal {
+  flex: 1;
+  padding: var(--esp-6) 0;
+}
+
+footer.pie-institucional {
+  background-color: var(--bg-consola);
+  color: #94A3B8;
+  border-top: 3px solid var(--color-feyalegria);
+  padding: var(--esp-6) 0;
+  margin-top: auto;
+}

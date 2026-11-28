@@ -1,0 +1,607 @@
+/* ==========================================================================
+   css/componentes.css — Componentes de Ingeniería de Software y Pertenencia
+   Unidad Educativa Fiscomisional «Bernabé de Larraúl» (1988) · Fe y Alegría
+   ========================================================================== */
+
+/* 1. Cabecera Institucional y Co-branding */
+.cabecera-contenido {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--esp-3) 0;
+  gap: var(--esp-4);
+}
+
+.marca-dual {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  text-decoration: none;
+}
+
+.emblema-img {
+  height: 48px;
+  width: auto;
+  max-width: 54px;
+  object-fit: contain;
+  transition: transform var(--trans-rapida);
+}
+
+.marca-dual:hover .emblema-img {
+  transform: scale(1.05);
+}
+
+.marca-titulos {
+  display: flex;
+  flex-direction: column;
+}
+
+.marca-institucion {
+  font-family: var(--fuente-titulos);
+  font-size: var(--txt-lg);
+  font-weight: 700;
+  color: var(--texto-principal);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.marca-subtitulo {
+  font-size: var(--txt-xs);
+  font-weight: 500;
+  color: var(--color-bernabecinta);
+  letter-spacing: 0.04em;
+}
+
+body.modo-laboratorio .marca-subtitulo {
+  color: var(--base-binario);
+}
+
+/* 2. Barra de Navegación y Controles Rápidos */
+.barra-navegacion {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--radio-md);
+  font-family: var(--fuente-titulos);
+  font-size: var(--txt-md);
+  font-weight: 600;
+  color: var(--texto-secundario);
+  text-decoration: none;
+  min-height: 44px;
+  transition: background-color var(--trans-rapida), color var(--trans-rapida);
+}
+
+.nav-link:hover, .nav-link.activo {
+  background-color: var(--color-bernabecinta-light);
+  color: var(--color-bernabecinta);
+  text-decoration: none;
+}
+
+body.modo-laboratorio .nav-link:hover,
+body.modo-laboratorio .nav-link.activo {
+  background-color: rgba(0, 229, 255, 0.15);
+  color: var(--base-binario);
+}
+
+/* Botón de alternancia de Modo Laboratorio */
+.btn-laboratorio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--esp-2);
+  border: 1px solid var(--borde-tecnico);
+  background-color: var(--bg-superficie);
+  color: var(--texto-principal);
+  border-radius: var(--radio-md);
+  cursor: pointer;
+  transition: all var(--trans-rapida);
+}
+
+.btn-laboratorio:hover {
+  background-color: var(--borde-suave);
+  border-color: var(--color-bernabecinta);
+}
+
+/* 3. Encabezado del Mapa y Barra de Progreso Global */
+.mapa-header-box {
+  background: var(--bg-superficie);
+  border: 1px solid var(--borde-suave);
+  border-radius: var(--radio-lg);
+  padding: var(--esp-6);
+  margin-bottom: var(--esp-6);
+  box-shadow: var(--sombra-md);
+}
+
+.barra-progreso-track {
+  width: 100%;
+  height: 12px;
+  background-color: var(--borde-suave);
+  border-radius: var(--radio-full);
+  overflow: hidden;
+  margin: var(--esp-3) 0;
+}
+
+.barra-progreso-fill {
+  height: 100%;
+  background: var(--gradiente-institucional);
+  border-radius: var(--radio-full);
+  transition: width var(--trans-media);
+}
+
+/* Barra Segmentada de Avance del Reto (6 Retos) */
+.barra-segmentada-contenedor {
+  display: flex;
+  gap: var(--esp-2);
+  margin: var(--esp-3) 0 var(--esp-4) 0;
+}
+
+.segmento-reto {
+  flex: 1;
+  height: 8px;
+  border-radius: var(--radio-full);
+  background-color: var(--borde-suave);
+  transition: background-color var(--trans-media), transform var(--trans-rapida);
+}
+
+.segmento-reto.completado {
+  background-color: var(--estado-acierto);
+}
+
+.segmento-reto.activo {
+  background-color: var(--color-feyalegria);
+  transform: scaleY(1.3);
+}
+
+body.modo-laboratorio .segmento-reto.activo {
+  background-color: var(--base-binario);
+}
+
+/* 4. Línea de Circuito y Cuadrícula de Territorios */
+.contenedor-mapa-circuito {
+  position: relative;
+  margin: var(--esp-6) 0;
+}
+
+.circuito-fondo-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.circuito-pista {
+  stroke: var(--borde-tecnico);
+  stroke-width: 3;
+  stroke-dasharray: 6, 6;
+  fill: none;
+  animation: pulsoCircuito 20s linear infinite;
+}
+
+body.modo-laboratorio .circuito-pista {
+  stroke: #2E456E;
+}
+
+@keyframes pulsoCircuito {
+  to {
+    stroke-dashoffset: -200;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circuito-pista {
+    animation: none !important;
+  }
+}
+
+.grid-territorios-mapa {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--esp-8);
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 900px) {
+  .grid-territorios-mapa {
+    grid-template-columns: 1fr;
+    gap: var(--esp-6);
+  }
+  .circuito-fondo-svg {
+    display: none;
+  }
+}
+
+.tarjeta-territorio-mapa {
+  background: var(--bg-superficie);
+  border: 2px solid var(--borde-suave);
+  border-radius: var(--radio-lg);
+  padding: var(--esp-6);
+  box-shadow: var(--sombra-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--trans-rapida), box-shadow var(--trans-rapida), border-color var(--trans-rapida);
+}
+
+.tarjeta-territorio-mapa:hover,
+.tarjeta-territorio-mapa:focus-within {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-lg), 0 0 20px rgba(0, 51, 153, 0.15);
+}
+
+body.modo-laboratorio .tarjeta-territorio-mapa:hover,
+body.modo-laboratorio .tarjeta-territorio-mapa:focus-within {
+  box-shadow: var(--sombra-lg), 0 0 24px rgba(0, 229, 255, 0.2);
+}
+
+.tarjeta-territorio-mapa.disponible {
+  border-color: var(--base-binario);
+}
+
+.tarjeta-territorio-mapa.bloqueado {
+  opacity: 0.82;
+  filter: grayscale(0.2);
+  background: var(--bg-app);
+}
+
+.territorio-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--esp-4);
+}
+
+.badge-estado-territorio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radio-full);
+  font-family: var(--fuente-titulos);
+  font-size: var(--txt-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge-estado-territorio.disponible {
+  background-color: var(--estado-acierto-bg);
+  color: var(--estado-acierto);
+  border: 1px solid #A5D6A7;
+}
+
+.badge-estado-territorio.proximamente {
+  background-color: rgba(148, 163, 184, 0.15);
+  color: var(--texto-muted);
+  border: 1px solid var(--borde-tecnico);
+}
+
+.anillo-progreso-contenedor {
+  width: 56px;
+  height: 56px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.anillo-svg {
+  transform: rotate(-90deg);
+  width: 100%;
+  height: 100%;
+}
+
+.anillo-fondo {
+  fill: none;
+  stroke: var(--borde-suave);
+  stroke-width: 4;
+}
+
+.anillo-progreso {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.8s ease;
+}
+
+.anillo-texto {
+  position: absolute;
+  font-family: var(--fuente-codigo);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--texto-principal);
+}
+
+.diagrama-contenedor {
+  background: var(--bg-app);
+  border-radius: var(--radio-md);
+  padding: var(--esp-3);
+  margin: var(--esp-3) 0;
+  border: 1px solid var(--borde-tecnico);
+}
+
+.diagrama-territorio-svg {
+  width: 100%;
+  height: auto;
+  max-height: 70px;
+  display: block;
+}
+
+.niveles-tags {
+  display: flex;
+  gap: var(--esp-2);
+  flex-wrap: wrap;
+  margin: var(--esp-3) 0 var(--esp-4) 0;
+}
+
+.tag-nivel {
+  font-family: var(--fuente-codigo);
+  font-size: var(--txt-xs);
+  padding: 2px 8px;
+  border-radius: var(--radio-sm);
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--texto-secundario);
+  border: 1px solid var(--borde-suave);
+}
+
+body.modo-laboratorio .tag-nivel {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--texto-secundario);
+}
+
+/* 5. Visualizador SVG Interactivo para Pantalla de Reto */
+.visualizador-reto-card {
+  background-color: var(--bg-consola);
+  border-radius: var(--radio-lg);
+  padding: var(--esp-5);
+  color: var(--texto-blanco);
+  box-shadow: var(--sombra-lg);
+  border: 1px solid var(--borde-tecnico);
+  margin: var(--esp-4) 0 var(--esp-5) 0;
+}
+
+.visualizador-reto-svg {
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+}
+
+/* Celdas interactivas dentro del SVG */
+.celda-bit-svg {
+  cursor: pointer;
+  transition: all var(--trans-rapida);
+}
+
+.celda-bit-svg:hover {
+  filter: brightness(1.2);
+}
+
+.celda-bit-svg:focus {
+  outline: 2px solid var(--base-binario);
+}
+
+/* 6. Tarjetas de Reto y Misión */
+.tarjeta-reto {
+  background-color: var(--bg-superficie);
+  border: 1px solid var(--borde-suave);
+  border-radius: var(--radio-lg);
+  padding: var(--esp-6);
+  box-shadow: var(--sombra-md);
+  margin-bottom: var(--esp-6);
+  transition: border-color var(--trans-rapida), box-shadow var(--trans-rapida);
+}
+
+.tarjeta-reto:hover {
+  border-color: var(--color-bernabecinta);
+  box-shadow: var(--sombra-lg);
+}
+
+body.modo-laboratorio .tarjeta-reto:hover {
+  border-color: var(--base-binario);
+}
+
+.badge-mision {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  padding: var(--esp-1) var(--esp-3);
+  border-radius: var(--radio-full);
+  font-family: var(--fuente-titulos);
+  font-size: var(--txt-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge-mision.binario { background-color: var(--base-binario-bg); color: #00838F; }
+.badge-mision.octal { background-color: var(--base-octal-bg); color: #00695C; }
+.badge-mision.hexadecimal { background-color: var(--base-hexadecimal-bg); color: #6A1B9A; }
+.badge-mision.multibase { background-color: var(--color-bernabecinta-light); color: var(--color-bernabecinta); }
+
+body.modo-laboratorio .badge-mision.binario { color: var(--base-binario); }
+body.modo-laboratorio .badge-mision.octal { color: var(--base-octal); }
+body.modo-laboratorio .badge-mision.hexadecimal { color: var(--base-hexadecimal); }
+
+/* 7. Copiloto «NEXO-88» */
+.contenedor-nexo88 {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-4);
+  background-color: var(--color-bernabecinta-light);
+  border: 1px solid #B8C7E0;
+  border-left: 5px solid var(--color-bernabecinta);
+  border-radius: var(--radio-md);
+  padding: var(--esp-4);
+  margin-bottom: var(--esp-5);
+}
+
+body.modo-laboratorio .contenedor-nexo88 {
+  background-color: rgba(0, 51, 153, 0.2);
+  border-color: #2E456E;
+  border-left-color: var(--base-binario);
+}
+
+.nexo88-avatar {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radio-full);
+  background: var(--gradiente-institucional);
+  color: #FFFFFF;
+}
+
+.nexo88-cuerpo {
+  flex: 1;
+}
+
+.nexo88-nombre {
+  font-family: var(--fuente-titulos);
+  font-size: var(--txt-md);
+  font-weight: 700;
+  color: var(--color-bernabecinta);
+  margin-bottom: var(--esp-1);
+}
+
+body.modo-laboratorio .nexo88-nombre {
+  color: var(--base-binario);
+}
+
+.nexo88-mensaje {
+  font-size: var(--txt-sm);
+  color: var(--texto-principal);
+  line-height: 1.5;
+}
+
+/* 8. Retroalimentación Formativa y Accesible */
+.caja-feedback {
+  border-radius: var(--radio-md);
+  padding: var(--esp-4);
+  margin-top: var(--esp-5);
+  display: flex;
+  gap: var(--esp-3);
+  align-items: flex-start;
+  animation: fadeInFeedback var(--trans-media) ease;
+}
+
+@keyframes fadeInFeedback {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.caja-feedback.acierto {
+  background-color: var(--estado-acierto-bg);
+  border: 2px solid #81C784;
+  color: #1B5E20;
+}
+
+.caja-feedback.revision {
+  background-color: var(--estado-revision-bg);
+  border: 2px solid #FFCC80;
+  color: #E65100;
+}
+
+.caja-feedback.pista {
+  background-color: var(--estado-pista-bg);
+  border: 2px solid #90CAF9;
+  color: #0D47A1;
+}
+
+/* 9. Botones e Inputs de Formulario */
+.btn-accion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  padding: var(--esp-3) var(--esp-5);
+  border-radius: var(--radio-md);
+  font-family: var(--fuente-titulos);
+  font-size: var(--txt-md);
+  font-weight: 700;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  min-height: 48px;
+  transition: all var(--trans-rapida);
+}
+
+.btn-accion.primario {
+  background-color: var(--color-feyalegria);
+  color: #FFFFFF;
+}
+
+.btn-accion.primario:hover {
+  background-color: var(--color-feyalegria-dark);
+  box-shadow: 0 4px 12px rgba(213, 0, 28, 0.3);
+}
+
+.btn-accion.secundario {
+  background-color: var(--color-bernabecinta);
+  color: #FFFFFF;
+}
+
+.btn-accion.secundario:hover {
+  background-color: var(--color-bernabecinta-dark);
+}
+
+.btn-accion.pista {
+  background-color: transparent;
+  border: 1px solid var(--estado-pista);
+  color: var(--estado-pista);
+}
+
+.btn-accion.pista:hover {
+  background-color: var(--estado-pista-bg);
+}
+
+.input-respuesta {
+  font-family: var(--fuente-codigo);
+  font-size: var(--txt-xl);
+  font-weight: 700;
+  padding: var(--esp-2) var(--esp-4);
+  border: 2px solid var(--borde-tecnico);
+  border-radius: var(--radio-md);
+  background-color: var(--bg-superficie);
+  color: var(--texto-principal);
+  width: 100%;
+  max-width: 260px;
+  min-height: 48px;
+  letter-spacing: 0.05em;
+}
+
+.input-respuesta:focus {
+  border-color: var(--color-bernabecinta);
+}
+
+body.modo-laboratorio .input-respuesta:focus {
+  border-color: var(--base-binario);
+}
+
+/* 10. Adaptabilidad Móvil */
+@media (max-width: 768px) {
+  .cabecera-contenido {
+    flex-wrap: wrap;
+  }
+  .marca-institucion {
+    font-size: var(--txt-md);
+  }
+  .input-respuesta {
+    max-width: 100%;
+  }
+}

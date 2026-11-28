@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Código en Misión: Transformación de Sistemas Numéricos — U.E.F. «Bernabé de Larraúl»</title>
+  
+  <!-- Hojas de estilo locales (Sin dependencias remotas) -->
+  <link rel="stylesheet" href="css/fuentes.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+  <!-- Contenedor accesible para anuncios dinámicos en lectores de pantalla -->
+  <div id="anunciador-aria" class="sr-only" aria-live="polite"></div>
+
+  <!-- Cabecera Institucional con Co-Branding Formal -->
+  <header class="cabecera-institucional">
+    <div class="contenedor-app">
+      <div class="cabecera-contenido">
+        
+        <!-- Marcas Institucionales -->
+        <a href="#/inicio" class="marca-dual" title="Inicio — Código en Misión">
+          <!-- Emblema Fe y Alegría Ecuador -->
+          <img src="assets/marca/feyalegria-corazon.png" 
+               alt="Corazón de Fe y Alegría Ecuador" 
+               class="emblema-img" 
+               onerror="this.style.display='none'; document.getElementById('alt-fe').style.display='inline-flex';">
+          <span id="alt-fe" style="display:none; width:44px; height:44px; border-radius:50%; background:var(--color-feyalegria); color:#FFF; font-weight:700; align-items:center; justify-content:center; font-size:12px; font-family:var(--fuente-titulos);">FE</span>
+
+          <!-- Escudo U.E.F. «Bernabé de Larraúl» -->
+          <img src="assets/marca/escudo-bernabe-larraul.png" 
+               alt="Escudo Unidad Educativa Fiscomisional Bernabé de Larraúl" 
+               class="emblema-img" 
+               onerror="this.style.display='none'; document.getElementById('alt-larraul').style.display='inline-flex';">
+          <span id="alt-larraul" style="display:none; width:44px; height:44px; border-radius:50%; background:var(--color-bernabecinta); color:#FFF; font-weight:700; align-items:center; justify-content:center; font-size:12px; font-family:var(--fuente-titulos);">1988</span>
+
+          <div class="marca-titulos">
+            <span class="marca-institucion">U.E.F. «Bernabé de Larraúl»</span>
+            <span class="marca-subtitulo">Fe y Alegría Ecuador · Fundada en 1988 · 1.º BT Software</span>
+          </div>
+        </a>
+
+        <!-- Barra de Navegación y Acciones -->
+        <nav class="barra-navegacion" aria-label="Navegación principal">
+          <a href="#/inicio" class="nav-link activo">Inicio</a>
+          <a href="#/mapa" class="nav-link">Misiones</a>
+          <a href="#/avance" class="nav-link">Avance</a>
+          <a href="#/ayuda" class="nav-link">Guía Bases</a>
+
+          <!-- Telemetría de XP -->
+          <div style="display:inline-flex; align-items:center; gap:6px; background:var(--color-bernabecinta-light); color:var(--color-bernabecinta); padding:4px 12px; border-radius:var(--radio-full); font-weight:700; font-family:var(--fuente-codigo); font-size:var(--txt-sm);" id="contador-xp">
+            0 XP
+          </div>
+
+          <!-- Alternador de Modo Laboratorio Oscuro -->
+          <button type="button" class="btn-laboratorio" onclick="MM.app.alternarModoLaboratorio()" title="Alternar Modo Laboratorio Oscuro" aria-label="Alternar Modo Laboratorio Oscuro">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+          </button>
+        </nav>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Área Principal de Vistas -->
+  <main class="area-principal" id="app-root">
+    <div class="contenedor-app">
+      <div id="vista-inicio"></div>
+      <div id="vista-mapa" style="display:none;"></div>
+      <div id="vista-mision" style="display:none;"></div>
+      <div id="vista-avance" style="display:none;"></div>
+      <div id="vista-ayuda" style="display:none;"></div>
+    </div>
+  </main>
+
+  <!-- Pie de Página Institucional Formal -->
+  <footer class="pie-institucional">
+    <div class="contenedor-app">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+        <div>
+          <div style="font-family:var(--fuente-titulos); font-size:var(--txt-md); font-weight:700; color:#FFFFFF;">
+            CÓDIGO EN MISIÓN: TRANSFORMACIÓN DE SISTEMAS NUMÉRICOS
+          </div>
+          <div style="font-size:var(--txt-xs); color:#94A3B8; margin-top:4px;">
+            Unidad Educativa Fiscomisional «Bernabé de Larraúl» · Fundada en 1988 · Red Fe y Alegría Ecuador
+          </div>
+          <div style="font-size:var(--txt-xs); color:#64748B;">
+            Especialidad de Bachillerato Técnico en Desarrollo de Software · Pensamiento Computacional
+          </div>
+        </div>
+        <div style="text-align:right; font-size:var(--txt-xs); color:#94A3B8;">
+          <div>100 % Local & Offline · Sin cookies ni rastreo</div>
+          <div style="color:var(--base-binario);">Sesión efímera en memoria RAM</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       Secuencia Estricta de Carga de Scripts Clásicos (Bajo window.MM)
+       Garantía de ejecución sin bloqueos CORS en doble clic (file://)
+       ========================================================================== -->
+  <!-- 1. Catálogo de iconos vectoriales SVG -->
+  <script src="js/iconos.js"></script>
+
+  <!-- 2. Motor algorítmico puro (divisiones sucesivas, notación posicional, agrupamiento) -->
+  <script src="js/conversor.js"></script>
+
+  <!-- 3. Banco pedagógico inmutable de retos curriculares -->
+  <script src="js/datos.js"></script>
+
+  <!-- 4. Memoria de sesión volátil en RAM -->
+  <script src="js/estado.js"></script>
+
+  <!-- 5. Helpers de accesibilidad y síntesis de voz -->
+  <script src="js/utilidades.js"></script>
+
+  <!-- 6. Gamificación formativa y telemetría de dominio -->
+  <script src="js/gamificacion.js"></script>
+
+  <!-- 7. Flujo pedagógico y andamiaje de Pólya -->
+  <script src="js/mision.js"></script>
+
+  <!-- 8. Orquestador de la aplicación y enrutador hash -->
+  <script src="js/app.js"></script>
+
+  <!-- Inicialización automática al cargar el DOM -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.MM && window.MM.app) {
+        window.MM.app.iniciar();
+      }
+    });
+  </script>
+</body>
+</html>

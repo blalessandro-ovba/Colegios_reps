@@ -1,0 +1,55 @@
+/* ==========================================================================
+   css/fuentes.css — Carga local de tipografías oficiales
+   Unidad Educativa Fiscomisional «Bernabé de Larraúl» · Fe y Alegría Ecuador
+   100 % local, offline y sin dependencias remotas (Google Fonts prohibido)
+   ========================================================================== */
+
+/* Barlow Condensed — Títulos, códigos de misión y énfasis técnico */
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fuentes/barlow-condensed-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fuentes/barlow-condensed-700.woff2') format('woff2');
+}
+
+/* Poppins — Interfaz de usuario, lectura técnica y contenido pedagógico */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fuentes/poppins-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fuentes/poppins-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fuentes/poppins-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fuentes/poppins-700.woff2') format('woff2');
+}
